@@ -9,7 +9,7 @@ Dev: /prompt add CSV export to the admin audit log
 ```
 1. **Classify** → technical · feature.
 2. **Inspect** → finds `web/src/pages/admin/AuditLog.tsx`, `api/src/audit/query.ts`, the admin policy; states them.
-3. **Interview** (standard) → three questions: date range, background job, IP masking. "Ask the privacy lead" becomes an open question with an owner.
+3. **Interview** (standard) → three select-to-answer questions: date range, background job, IP masking. "Ask the privacy lead" (typed in "Other") becomes an open question with an owner. Then the last question: the spec format — XML or ASD-STE100.
 4. **Spec** → `R1`–`R4`, `AC1`–`AC4`, one assumption (column order), one open question. `validate_spec.py` passes.
 5. **Approve** → the dev says "approved".
 6. **Execute** → builds exactly that scope; a request mid-way to also add JSON export is stopped: the spec is updated and re-approved first.

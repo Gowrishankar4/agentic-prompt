@@ -2,9 +2,9 @@
 version: 1
 mode: execute                 # execute | save | handoff
 depth: standard               # quick | standard | deep
-one_question_at_a_time: true   # one topic per message, ≤ 4 related questions
+one_question_at_a_time: true   # every question is select-to-answer; true = one per call
 approval_view: summary         # summary | spec
-spec_format: xml              # xml | markdown
+spec_format: ask              # ask | xml | ste100 | markdown  (ask = last question: XML or ASD-STE100)
 sections: []                  # extra sections, inserted before <references>
 save_to: docs/specs
 save_on_approval: false

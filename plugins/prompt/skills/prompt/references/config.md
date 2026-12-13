@@ -8,9 +8,9 @@ YAML, every key optional. Precedence, highest first: the user's words in the req
 |---|---|---|
 | `mode` | `execute` | `execute` · `save` · `handoff` (forced when another skill calls) |
 | `depth` | `standard` | `quick` (≤ 3 questions) · `standard` (≤ 8) · `deep` (no cap) |
-| `one_question_at_a_time` | `true` | `true` = one topic per message (≤ 4 related questions, each with options); `false` = every remaining question at once |
+| `one_question_at_a_time` | `true` | Every question is multiple choice, answered by selecting (`asking.md`). `true` = one question per selection-tool call; `false` = up to 4 related questions per call. Without a selection tool, always one numbered question per message |
 | `approval_view` | `summary` | `summary` (plain-language view, full spec on request) · `spec` (always show the full spec) |
-| `spec_format` | `xml` | `xml` · `markdown` |
+| `spec_format` | `ask` | `ask` (last interview question: XML or ASD-STE100) · `xml` · `ste100` (ASD-STE100 Simplified Technical English) · `markdown` |
 | `sections` | standard set | extra section names, inserted before `references` |
 | `save_to` | `docs/specs` | folder for `save` mode (and for execute mode if `save_on_approval: true`) |
 | `save_on_approval` | `false` | also save the approved spec in execute mode |
@@ -22,8 +22,8 @@ YAML, every key optional. Precedence, highest first: the user's words in the req
 | Capability | Used in | Built-in fallback |
 |---|---|---|
 | `code-analysis` | inspect (step 3) | read and search the repo |
-| `implement` | execute (step 7) | implement directly within the spec's scope |
-| `verify` | validate (step 8) | run the checks the criteria name |
+| `implement` | execute (step 8) | implement directly within the spec's scope |
+| `verify` | validate (step 9) | run the checks the criteria name |
 | *your own* | rules | — |
 
 Entries: `skill:<name>`, `command:/<name>`, `mcp:<server>.<tool>`, `"mcp?<keywords>"` (quote it in YAML), `script:"<shell>"`, `subagent:<type>`, `builtin`, `none` — each optionally `{ use: …, when: … }`. First available and matching entry wins; unmapped means built-in.

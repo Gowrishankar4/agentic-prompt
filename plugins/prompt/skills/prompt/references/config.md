@@ -8,7 +8,7 @@ YAML, every key optional. Precedence, highest first: the user's words in the req
 |---|---|---|
 | `mode` | `execute` | `execute` · `save` · `handoff` (forced when another skill calls) |
 | `depth` | `standard` | `quick` (≤ 3 questions) · `standard` (≤ 8) · `deep` (no cap) |
-| `one_question_at_a_time` | `true` | Every question is multiple choice, answered by selecting (`asking.md`). `true` = one question per selection-tool call; `false` = up to 4 related questions per call. Without a selection tool, always one numbered question per message |
+| `one_question_at_a_time` | `true` | Every question is multiple choice, answered by selecting (`references/asking.md`). `true` = one question per selection-tool call; `false` = up to 4 related questions per call. Without a selection tool, always one numbered question per message |
 | `approval_view` | `summary` | `summary` (plain-language view, full spec on request) · `spec` (always show the full spec) |
 | `spec_format` | `ask` | `ask` (last interview question: XML or ASD-STE100) · `xml` · `ste100` (ASD-STE100 Simplified Technical English) · `markdown` |
 | `sections` | standard set | extra section names, inserted before `references` |

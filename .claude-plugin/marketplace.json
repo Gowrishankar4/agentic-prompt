@@ -8,7 +8,7 @@
     {
       "name": "agentic-prompt",
       "source": "./plugins/prompt",
-      "description": "Rough request → guided interview → approved XML spec → execute, save or hand off → validate."
+      "description": "Rough request → tap-to-answer interview → XML or ASD-STE100 spec → your approval → build, save or hand off → checked against every requirement."
     }
   ]
 }

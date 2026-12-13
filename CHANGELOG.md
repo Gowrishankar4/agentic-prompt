@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 — 2026-12-13
+
+- **Every question is select-to-answer.** Each interview question is multiple choice — 2–4 options, the recommended one first, plus "Other" — answered by selecting, using the agent's own question tool (`AskUserQuestion` in Claude Code). No more lists of questions answered with codes like `1a 2c`. Without a selection tool: one numbered question per message. New `references/asking.md`.
+- **Choose the spec format at the end.** New default `spec_format: ask`: the last question is XML (for agents) or ASD-STE100 Simplified Technical English (for people). Skipped when config, the user or a calling skill already set it; never asked in `handoff` mode.
+- **New `ste100` format.** Same sections, IDs and coverage rules, written to the ASD-STE100 writing rules (short sentences, active voice, one instruction per sentence, simple words). Example: `examples/specs/2026-12-13-refund-request-ste100.md`.
+- **Validator** checks markdown and ASD-STE100 specs (sections, IDs, coverage, TBDs), warns on long sentences and non-STE words, and accepts `spec_format: ask | ste100`.
+- Plain-language "Why use it" in the README and in the plugin descriptions.
+
 ## 1.1.0 — 2026-11-07
 
 From a with/without test on three tasks (vague feature, vague bug, fully specified control): `/prompt` met 20/20 hidden intent checks on the first build against 13/20 without it, at about 1.6× the agent cost. These changes cut the overhead.

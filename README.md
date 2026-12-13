@@ -8,12 +8,23 @@
 **Stop agents from building on guesses.** `/prompt` turns a rough request into an approved, implementation-ready spec through a short guided interview — then does exactly that, and proves it.
 
 ```
-request → classify → read the code → interview → XML spec → APPROVAL → execute | save | hand off → validate
+request → classify → read the code → tap-to-answer interview → pick format → spec → APPROVAL → execute | save | hand off → validate
 ```
 
+## Why use it — in plain words
+
+- **The agent stops guessing.** It asks before it builds, so you get what you meant the first time — less rework, fewer "that's not what I asked".
+- **Answering is just tapping.** Every question is multiple choice. You pick an option (or type your own); no long replies, no codes like `1a 2c`.
+- **You only answer what's missing.** It reads your request and your code first, and skips anything already clear.
+- **You choose how the spec reads.** XML for agents and tools, or ASD-STE100 Simplified Technical English — short, plain sentences anyone on the team (or a non-native English reader) can review without confusion.
+- **You stay in control.** Nothing is built until you say yes, and at the end every requirement is checked and marked ✅ / ❌.
+
+## What it does
+
 - **Reads before it asks.** For technical work it inspects the codebase first and only asks you to confirm.
-- **Asks the minimum.** `quick` ≤ 3 questions, `standard` ≤ 8, `deep` probes everything. Skips anything already answered. Related questions come together, each with options and a recommendation — and it recommends the smallest option that fits your request.
+- **Asks the minimum.** `quick` ≤ 3 questions, `standard` ≤ 8, `deep` probes everything. Skips anything already answered. Every question is **select-to-answer**: 2–4 options, the recommended one first (the smallest option that fits your request), plus your own answer. In Claude Code it uses the built-in question picker.
 - **Plain approval view.** You approve a short plain-language summary; the full spec is one request away. Already-complete requests get a three-line confirmation instead of an interview.
+- **Your choice of format.** The last question asks: XML (best for agents) or ASD-STE100 Simplified Technical English (best for people). Teams can fix it in config, or pick `markdown`.
 - **One fixed spec shape.** Context, task, requirements, constraints, acceptance criteria, out of scope, references, output, assumptions, open questions.
 - **Approval is the gate.** Nothing runs until you approve the written spec.
 - **Proves the result.** One line per acceptance criterion: ✅ met · ❌ not met · ⚪ not testable here — with evidence.
@@ -44,20 +55,31 @@ git clone https://github.com/Gowrishankar4/agentic-prompt && cd agentic-prompt
 
 Classified: technical · feature. I found the audit page in web/src/pages/admin/AuditLog.tsx
 and the query in api/src/audit/query.ts (cursor-based).
-Topic 1 of 2 — limits and delivery
-1. Maximum date range? (a) 30 days ← recommended, matches the page's filter (b) 90 days (c) unlimited
-2. Delivery? (a) download in the browser ← recommended (b) background job + emailed link
-> 1b 2b, link valid 24h
-Topic 2 of 2 — data
-3. Are IP addresses shown in full? (a) yes (b) masked ← recommended
-> ask the privacy lead
+┌ Maximum date range for one export?
+│ ● 30 days (Recommended) — matches the page's filter
+│ ○ 90 days
+│ ○ Unlimited
+│ ○ Other…
+└ > 90 days                                    ← selected
+┌ How should the file reach the admin?
+│ ● Download in the browser (Recommended)
+│ ○ Background job + emailed link
+│ ○ Other…
+└ > Other: "background job + emailed link, valid 24h"
+┌ Are IP addresses shown in full?
+│ ● Masked (Recommended)  ○ In full  ○ Other…
+└ > Other: "ask the privacy lead"
+┌ Last question — which format should the spec be written in?
+│ ● XML (Recommended for agents) — exact sections and IDs tools read
+│ ○ ASD-STE100 Simplified Technical English — short, plain sentences people review easily
+└ > XML
 
 Admins can export up to 90 days of the audit log as CSV, delivered by an emailed link.
   R1 export any range up to 90 days · R2 runs in the background, emails a link valid 24h
   R3 columns follow the on-screen order · R4 respects the current filters
 Assumptions: CSV columns follow the on-screen order.
 Open questions: unmasked IPs allowed? → Privacy lead
-Approve, edit, answer the open question — or "show the spec" for the full XML?
+Approve, edit, answer the open question — or "show the spec" for the full spec?
 > approved
 
 … builds it …

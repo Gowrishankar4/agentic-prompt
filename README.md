@@ -67,7 +67,7 @@ and the query in api/src/audit/query.ts (cursor-based).
 │ ● Download in the browser (Recommended)
 │ ○ Background job + emailed link
 │ ○ Other…
-└ > Background job + emailed link; Other: "link valid 24h"
+└ > Other: "background job + emailed link, valid 24h"
 ┌ Are IP addresses shown in full?
 │ ● Masked (Recommended)  ○ In full  ○ Other…
 └ > Other: "ask the privacy lead"

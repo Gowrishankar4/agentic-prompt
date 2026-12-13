@@ -16,7 +16,7 @@ request → classify → read the code → tap-to-answer interview → pick form
 - **The agent stops guessing.** It asks before it builds, so you get what you meant the first time — less rework, fewer "that's not what I asked".
 - **Answering is just tapping.** Every question is multiple choice. You pick an option (or type your own); no long replies, no codes like `1a 2c`.
 - **You only answer what's missing.** It reads your request and your code first, and skips anything already clear.
-- **You choose how the spec reads.** XML for agents and tools, or ASD-STE100 Simplified Technical English — short, plain sentences anyone on the team (or a non-native English reader) can review without confusion.
+- **You choose how the spec reads.** XML for agents and tools, or [ASD-STE100](https://www.asd-ste100.org/) Simplified Technical English — short, plain sentences anyone on the team (or a non-native English reader) can review without confusion.
 - **You stay in control.** Nothing is built until you say yes, and at the end every requirement is checked and marked ✅ / ❌.
 
 ## What it does

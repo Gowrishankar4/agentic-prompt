@@ -1,6 +1,6 @@
 {
   "name": "prompt",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Stop your AI agent from guessing. Turn a rough request into an approved spec through a short interview where every question is tap-to-select multiple choice — it reads your code first and asks only what's missing. Pick the spec format at the end: XML for agents, or ASD-STE100 Simplified Technical English for people. Nothing is built until you approve, and the result is checked against every requirement.",
   "author": {
     "name": "Gowrishankar Sivagnanam",

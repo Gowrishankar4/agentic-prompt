@@ -63,7 +63,7 @@ Questions from `references/question-bank.md` for the subtype, at the configured 
 Unless the format is already set (`spec_format` other than `ask`, named by the user, or set by a calling skill), ask one final selectable question: **XML** (recommended for agents — exact sections and IDs that tools read) or **ASD-STE100 Simplified Technical English** (short, plain sentences people review easily). In `handoff` mode never ask; the caller decides. Wording: `references/asking.md`.
 
 ### 6. Write the spec
-Fill `references/spec-format.md` in the chosen format (`xml`, `ste100`, or `markdown` when config sets it). Every requirement has an ID and is covered by at least one acceptance criterion; every TBD appears in `<open_questions>`. If scripts can run, check it with `scripts/validate_spec.py` before showing it.
+Fill the spec in the chosen format: `xml` or `markdown` from `references/spec-format.md`, `ste100` from `references/ste100-format.md`. Every requirement has an ID and is covered by at least one acceptance criterion; every TBD appears in `<open_questions>`. If scripts can run, check it with `scripts/validate_spec.py` before showing it.
 
 ### 7. Approve
 Show the **approval view** in the chosen format (`approval_view`, default `summary`): the outcome in one sentence, the requirements in plain words (one line each, with their IDs), then assumptions and open questions on their own lines — no file paths unless they matter to the reader. The full spec is written either way: show it when the user asks ("show the spec"), when `approval_view: spec`, or in `save` and `handoff` modes, where the spec is the deliverable. Ask: approve, edit, or answer the open questions. Edits → revise and show again. Do nothing else until approved. Fire `after_approval`.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1 — 2026-12-13
+
+- ASD-STE100 format moved to its own reference, `references/ste100-format.md`, written without code blocks or links; the question examples in `references/asking.md` are plain quotes. No change in behaviour.
+
 ## 1.2.0 — 2026-12-13
 
 - **Every question is select-to-answer.** Each interview question is multiple choice — 2–4 options, the recommended one first, plus "Other" — answered by selecting, using the agent's own question tool (`AskUserQuestion` in Claude Code). No more lists of questions answered with codes like `1a 2c`. Without a selection tool: one numbered question per message. New `references/asking.md`.

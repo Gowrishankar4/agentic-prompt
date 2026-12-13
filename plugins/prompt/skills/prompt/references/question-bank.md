@@ -1,6 +1,6 @@
 # Question bank
 
-Take questions in order for the subtype; skip any already answered by the request, the code or the caller. `quick` = the first 3 unanswered, `standard` = up to 8, `deep` = all, then probe each spec section for gaps. Ask each one as a multiple-choice question the user answers by selecting an option (`asking.md`): turn it into 2–4 likely answers from the request and the code, recommended first, plus "Other". The final question is the spec format, unless it is already set.
+Take questions in order for the subtype; skip any already answered by the request, the code or the caller. `quick` = the first 3 unanswered, `standard` = up to 8, `deep` = all, then probe each spec section for gaps. Offer likely answers where you can.
 
 ## Technical — all subtypes
 1. What should be true when this is done — the observable outcome?

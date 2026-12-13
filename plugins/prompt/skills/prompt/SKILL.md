@@ -52,7 +52,7 @@ Use the `code-analysis` capability (your mapped skill, a subagent, else read/sea
 ### 4. Interview
 Questions from `references/question-bank.md` for the subtype, at the configured depth, plus `extra_questions` whose `when` matches.
 - `quick` ≤ 3 questions · `standard` ≤ 8 · `deep` — every section probed, no cap.
-- **Every question is multiple choice, answered by selecting.** Use the agent's selection tool (`AskUserQuestion` in Claude Code; the question or choice tool in other agents): 2–4 options, recommended first and marked `(Recommended)`, plus a free-text "Other". No selection tool → one question per message with numbered options, answered with one number. Never list several questions and ask for a reply like `1a 2c 3b`. Details: `references/asking.md`.
+- **Every question is multiple choice, answered by selecting.** Use the agent's built-in question tool that shows selectable options: 2–4 options, recommended first and marked `(Recommended)`, plus a free-text "Other". No selection tool → one question per message with numbered options, answered with one number. Never list several questions and ask for a reply like `1a 2c 3b`. Details: `references/asking.md`.
 - `one_question_at_a_time: true` (default) = one question per tool call; `false` = up to 4 related questions in one call, each still selectable.
 - **Recommend the smallest option that fits the request as written.** Recommend going further (extra scope, stricter rules, new behaviour) only when the code or the request gives a reason, and say what that reason is.
 - "You decide" / "default" → pick the clean standard option and record it under `<assumptions>`.

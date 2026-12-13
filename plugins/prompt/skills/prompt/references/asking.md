@@ -12,12 +12,7 @@ Every interview question is a multiple-choice question the user answers by **sel
 
 ## Use the agent's selection tool
 
-| Agent | How the user selects |
-|---|---|
-| Claude Code | `AskUserQuestion` tool — 1–4 questions per call, each with 2–4 options; "Other" is added automatically |
-| Claude app (claude.ai, desktop, mobile) | the app's question or tappable-choice tool, when one is listed |
-| Cursor, Codex, Gemini CLI, other agents | the agent's own question / choice tool, if it has one |
-| No selection tool (chat only) | fallback below |
+If the agent has a built-in question tool that shows selectable options (often up to 4 questions per call, 2–4 options each, with "Other" added automatically), use it. If it has none, use the fallback below.
 
 With a selection tool, `one_question_at_a_time: true` (default) sends one question per call; `false` sends up to 4 related questions in one call — each still its own selectable question.
 
